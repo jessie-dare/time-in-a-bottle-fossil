@@ -1,3 +1,12 @@
 item.time_in_a_bottle.name=Time in a Bottle
 tiab.tooltip.stored_time=Stored time %s:%s:%s
 tiab.tooltip.total_accumulated_time=Total accumulated time %s:%s:%s
+tiab.command.usage=/tiab <addTime|removeTime> <seconds>
+tiab.command.empty_time=Empty time parameter!
+tiab.command.unknown_subcommand=Unknown subcommand '%s'. Usage: /tiab <addTime|removeTime> <seconds>
+tiab.command.player_only=This command can only be used by players.
+tiab.command.no_permission=You need permission level 2 to use this command.
+tiab.command.invalid_time=Invalid time parameter! (is the number too big?)
+tiab.command.no_bottle=No Time in a bottle item in inventory
+tiab.command.added=Added %s seconds
+tiab.command.removed=Removed %s seconds

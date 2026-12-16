@@ -25,12 +25,6 @@ public class Tiab {
     public static final String MODID = Constants.MOD_ID;
     public static final Logger LOG = LogManager.getLogger(MODID);
 
-    /**
-     * Network id of the time accelerator entity. If the log warns about an
-     * entity id conflict (likely in big modpacks), change this number.
-     */
-    public static final int TIME_ACCELERATOR_ENTITY_ID = 21723;
-
     @SidedProxy(clientSide = "com.haoict.tiab.ClientProxy", serverSide = "com.haoict.tiab.CommonProxy")
     public static CommonProxy proxy;
 
@@ -46,7 +40,7 @@ public class Tiab {
         EntityRegistry.registerModEntity(
             TimeAcceleratorEntity.class,
             "TimeAccelerator",
-            TIME_ACCELERATOR_ENTITY_ID,
+            TiabConfig.timeAcceleratorEntityId,
             this,
             64,
             10,

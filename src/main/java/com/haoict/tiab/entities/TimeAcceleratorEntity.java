@@ -6,6 +6,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
+import com.haoict.tiab.Tiab;
 import com.haoict.tiab.config.NBTKeys;
 import com.haoict.tiab.config.TiabConfig;
 import com.haoict.tiab.utils.RandomTickBlocks;
@@ -56,14 +57,26 @@ public class TimeAcceleratorEntity extends Entity {
             return;
         }
 
-        Block targetBlock = worldObj.getBlock(blockX, blockY, blockZ);
-        TileEntity targetTileEntity = worldObj.getTileEntity(blockX, blockY, blockZ);
-
         for (int i = 0; i < this.timeRate; i++) {
-            if (targetTileEntity != null) {
+            Block targetBlock = worldObj.getBlock(blockX, blockY, blockZ);
+            TileEntity targetTileEntity = worldObj.getTileEntity(blockX, blockY, blockZ);
+
+            if (targetTileEntity != null && !targetTileEntity.isInvalid() && targetTileEntity.hasWorldObj()) {
                 // Tile entity: furnace, brewing stand, ...
-                targetTileEntity.updateEntity();
-                targetTileEntity.validate();
+                try {
+                    targetTileEntity.updateEntity();
+                } catch (Exception exception) {
+                    Tiab.LOG.warn(
+                        "Time accelerator target at (" + blockX
+                            + ", "
+                            + blockY
+                            + ", "
+                            + blockZ
+                            + ") threw while ticking; stopping acceleration",
+                        exception);
+                    this.setDead();
+                    return;
+                }
             } else if (RandomTickBlocks.canRandomTick(targetBlock)) {
                 // Randomly ticking block: sugar cane, wheat, saplings, ...
                 if (worldObj.rand.nextInt(TiabConfig.averageUpdateRandomTick) == 0) {

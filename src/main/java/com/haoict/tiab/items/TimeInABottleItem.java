@@ -1,6 +1,7 @@
 package com.haoict.tiab.items;
 
 import java.util.List;
+import java.util.Locale;
 
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
@@ -22,6 +23,7 @@ public class TimeInABottleItem extends AbstractTiabItem {
 
     public TimeInABottleItem() {
         setUnlocalizedName("time_in_a_bottle");
+        setTextureName(Constants.MOD_ID + ":time_in_a_bottle");
         setCreativeTab(CreativeTabs.tabTools);
     }
 
@@ -36,9 +38,9 @@ public class TimeInABottleItem extends AbstractTiabItem {
     }
 
     private static String formatTime(String translationKey, int totalSeconds) {
-        String hours = String.format("%02d", totalSeconds / 3600);
-        String minutes = String.format("%02d", totalSeconds % 3600 / 60);
-        String seconds = String.format("%02d", totalSeconds % 60);
+        String hours = String.format(Locale.ROOT, "%02d", totalSeconds / 3600);
+        String minutes = String.format(Locale.ROOT, "%02d", totalSeconds % 3600 / 60);
+        String seconds = String.format(Locale.ROOT, "%02d", totalSeconds % 60);
         return StatCollector.translateToLocalFormatted(translationKey, hours, minutes, seconds);
     }
 

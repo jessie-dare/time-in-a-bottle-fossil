@@ -9,6 +9,7 @@ import com.haoict.tiab.config.Constants;
 import com.haoict.tiab.config.TiabConfig;
 import com.haoict.tiab.items.TimeInABottleItem;
 
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
@@ -20,6 +21,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  */
 public class TimeTickHandler {
 
+    @SubscribeEvent
     public void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) {
             return;

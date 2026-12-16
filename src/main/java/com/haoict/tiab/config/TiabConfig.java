@@ -20,6 +20,9 @@ public final class TiabConfig {
     /** Maximum time the item can store, in ticks (1 second = 20 ticks). */
     public static int maxStoredTime = 622080000;
 
+    /** Mod-local network id of the time accelerator entity. */
+    public static int timeAcceleratorEntityId = 21723;
+
     public static void synchronize(File configFile) {
         Configuration config = new Configuration(configFile);
         config.load();
@@ -47,6 +50,13 @@ public final class TiabConfig {
             30 * 20,
             622080000,
             "Define max time the item can store - in ticks (1 second = 20 ticks)");
+        timeAcceleratorEntityId = config.getInt(
+            "Time Accelerator Entity ID",
+            CATEGORY,
+            21723,
+            1,
+            32767,
+            "Network id of the time accelerator entity. Must match between server and clients");
 
         if (config.hasChanged()) {
             config.save();

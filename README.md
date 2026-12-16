@@ -14,8 +14,8 @@
   - 随机刻方块（小麦、甘蔗、树苗等）：按概率额外触发 `updateTick`。
   - 首次右键消耗 30 秒（x1），再次右键倍率翻倍并续命，最高到 `2^(Max Time Rate Power - 1)`。
   - 效果持续 30 秒（`Each Use Duration` 可调），实体六面会显示当前倍率。
-- 命令：`/tiab addTime <秒数>`、`/tiab removeTime <秒数>`（需要权限等级 2），对背包中所有瓶子生效。
-- 配置文件：`config/tiab.cfg`（`Max Time Rate Power` / `Each Use Duration` / `Average Update Random Tick` / `Max Stored Time`）。
+- 命令：`/tiab addTime <秒数>`、`/tiab removeTime <秒数>`（需要权限等级 2，仅限玩家执行），对背包中所有瓶子生效。
+- 配置文件：`config/tiab.cfg`（`Max Time Rate Power` / `Each Use Duration` / `Average Update Random Tick` / `Max Stored Time` / `Time Accelerator Entity ID`）。
 
 合成：上一排 3 个金锭，中排 钻石-时钟-钻石，下排 青金石-玻璃瓶-青金石。
 
@@ -38,19 +38,21 @@
 - 产物为 Java 8 字节码（`enableModernJavaSyntax = jabel`），在 GTNH 的 Java 25 + lwjgl3ify +
   Angelica 2.2.43 环境下可正常加载；渲染使用 1.7.10 传统 `RenderEntity`/`FontRenderer`
   API（Angelica 对固定管线有模拟层）。
-- **实体 ID**：加速实体注册 ID 为 `21723`（`Tiab.TIME_ACCELERATOR_ENTITY_ID`）。若日志出现
-  entity id 冲突警告，请改成未被占用的数字。
+- **实体 ID**：加速实体注册 ID 默认 `21723`，可在 `config/tiab.cfg` 的
+  `Time Accelerator Entity ID` 调整（客户端与服务端需保持一致；单人/GTNH 自动一致）。
 - 渲染器在实体六个面上绘制倍率文字，如与实际观感有出入（ Angelica 字体管线下），
   可调整 `RenderTimeAccelerator` 中的 `SCALE`/`FACE_OFFSET` 常量。
 
 ## 与其他版本的差异
 
 - 1.7.10 没有物品.inventoryTick，累积/去重逻辑改由服务器 `PlayerTickEvent` 驱动
-  （`TimeTickHandler`），修真效果与旧版一致。
+  （`TimeTickHandler`），行为与旧版一致。
 - 1.7.10 没有 `isRandomlyTicking` 方块标志，改用「方块类是否覆写 `updateTick`」反射探测
-  （`RandomTickBlocks`，带缓存）。
+  （`RandomTickBlocks`，带缓存；同时兼容开发环境 MCP 名与正式环境 SRG 名）。
+  该判断只是近似：少数仅为计划刻/邻接更新而覆写 `updateTick` 的非随机刻方块（如
+  `BlockFalling`、`BlockFire`、部分红石/楼梯方块）也会被视为可加速，右键这类方块会白扣时间并生成一个无效的加速实体。
 - 旧版倍率文字显示为 `2×rate`（与实际速率不符，疑似原版笔误），移植版改为显示实际倍率 `rate`。
-- 旧版命令对每个瓶子分别发消息，移植版改为每棵命令汇总一条消息；`removeTime` 按瓶子各自 available 存量截断（比旧版更合理）。
+- 旧版命令对每个瓶子分别发消息，移植版改为每条命令汇总一条消息；`removeTime` 按瓶子各自可用存量截断（比旧版更合理）。
 
 ## 许可
 
