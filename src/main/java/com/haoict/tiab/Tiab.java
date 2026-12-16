@@ -19,7 +19,11 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 
-@Mod(modid = Tiab.MODID, name = "Time In A Bottle", version = Tags.VERSION, acceptedMinecraftVersions = "[1.7.10]")
+@Mod(
+    modid = Tiab.MODID,
+    name = "Time In A Bottle: Fossil",
+    version = Tags.VERSION,
+    acceptedMinecraftVersions = "[1.7.10]")
 public class Tiab {
 
     public static final String MODID = Constants.MOD_ID;

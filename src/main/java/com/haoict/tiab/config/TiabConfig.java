@@ -6,7 +6,7 @@ import net.minecraftforge.common.config.Configuration;
 
 public final class TiabConfig {
 
-    private static final String CATEGORY = "Time In A Bottle";
+    private static final String CATEGORY = "Time In A Bottle: Fossil";
 
     /** Maximum time rate power. The maximum time rate is 2^(maxTimeRatePower-1), e.g. 8 -> 128. */
     public static int maxTimeRatePower = 8;

@@ -1,0 +1,12 @@
+item.time_in_a_bottle.name=时间之瓶
+tiabf.tooltip.stored_time=已存储时间 %s:%s:%s
+tiabf.tooltip.total_accumulated_time=累计总时间 %s:%s:%s
+tiabf.command.usage=/tiabf <addTime|removeTime> <秒数>
+tiabf.command.empty_time=缺少时间参数！
+tiabf.command.unknown_subcommand=未知子命令“%s”。用法：/tiabf <addTime|removeTime> <秒数>
+tiabf.command.player_only=该命令只能由玩家执行。
+tiabf.command.no_permission=你需要权限等级 2 才能使用该命令。
+tiabf.command.invalid_time=无效的时间参数！（数字是否过大？）
+tiabf.command.no_bottle=背包中没有时间之瓶
+tiabf.command.added=已增加 %s 秒
+tiabf.command.removed=已移除 %s 秒

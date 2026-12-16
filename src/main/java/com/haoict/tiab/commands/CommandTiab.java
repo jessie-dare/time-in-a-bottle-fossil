@@ -13,7 +13,7 @@ import com.haoict.tiab.config.TiabConfig;
 import com.haoict.tiab.items.TimeInABottleItem;
 
 /**
- * /tiab addTime|removeTime <seconds>
+ * /tiabf addTime|removeTime <seconds>
  *
  * Grants or removes stored time on every Time In A Bottle in the player's
  * inventory. Requires permission level 2, like the original mod's commands.
@@ -24,12 +24,12 @@ public class CommandTiab extends CommandBase {
 
     private static final String ADD_TIME = "addTime";
     private static final String REMOVE_TIME = "removeTime";
-    private static final String PERMISSION_COMMAND = "tiab";
-    private static final String USAGE_KEY = "tiab.command.usage";
+    private static final String PERMISSION_COMMAND = "tiabf";
+    private static final String USAGE_KEY = "tiabf.command.usage";
 
     @Override
     public String getCommandName() {
-        return "tiab";
+        return "tiabf";
     }
 
     @Override
@@ -52,21 +52,21 @@ public class CommandTiab extends CommandBase {
         String subCommand = args[0];
         boolean isAdd = ADD_TIME.equalsIgnoreCase(subCommand);
         if (!isAdd && !REMOVE_TIME.equalsIgnoreCase(subCommand)) {
-            send(sender, "tiab.command.unknown_subcommand", subCommand);
+            send(sender, "tiabf.command.unknown_subcommand", subCommand);
             return;
         }
 
         if (args.length < 2) {
-            send(sender, "tiab.command.empty_time");
+            send(sender, "tiabf.command.empty_time");
             return;
         }
 
         if (!(sender instanceof EntityPlayer)) {
-            send(sender, "tiab.command.player_only");
+            send(sender, "tiabf.command.player_only");
             return;
         }
         if (!sender.canCommandSenderUseCommand(2, PERMISSION_COMMAND)) {
-            send(sender, "tiab.command.no_permission");
+            send(sender, "tiabf.command.no_permission");
             return;
         }
 
@@ -75,11 +75,11 @@ public class CommandTiab extends CommandBase {
         try {
             seconds = Integer.parseInt(args[1]);
         } catch (NumberFormatException exception) {
-            send(player, "tiab.command.invalid_time");
+            send(player, "tiabf.command.invalid_time");
             return;
         }
         if (seconds <= 0) {
-            send(player, "tiab.command.invalid_time");
+            send(player, "tiabf.command.invalid_time");
             return;
         }
 
@@ -98,9 +98,9 @@ public class CommandTiab extends CommandBase {
         }
 
         if (modifiedBottles == 0) {
-            send(player, "tiab.command.no_bottle");
+            send(player, "tiabf.command.no_bottle");
         } else {
-            send(player, isAdd ? "tiab.command.added" : "tiab.command.removed", Integer.valueOf(seconds));
+            send(player, isAdd ? "tiabf.command.added" : "tiabf.command.removed", Integer.valueOf(seconds));
         }
     }
 

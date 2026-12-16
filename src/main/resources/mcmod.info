@@ -3,7 +3,7 @@
   "modList": [{
     "modid": "${modId}",
     "name": "${modName}",
-    "description": "This item passively collects time while sitting in your inventory, which you can consume by right-clicking a block with it. The first click costs 30 seconds, the second 60, the third 120, the fourth 240 and the fifth 480. Every click doubles the speed at which the block ticks. The effect lasts 30 seconds. A port of the standalone Time In A Bottle to Minecraft 1.7.10 (original item concept by Random Things, owner Lumien231).",
+    "description": "Time In A Bottle: Fossil — This item passively collects time while sitting in your inventory, which you can consume by right-clicking a block with it. The first click costs 30 seconds, the second 60, the third 120, the fourth 240 and the fifth 480. Every click doubles the speed at which the block ticks. The effect lasts 30 seconds. A port of the standalone Time In A Bottle to Minecraft 1.7.10 (original item concept by Random Things, owner Lumien231).",
     "version": "${modVersion}",
     "mcversion": "${minecraftVersion}",
     "url": "https://github.com/haoict/time-in-a-bottle",

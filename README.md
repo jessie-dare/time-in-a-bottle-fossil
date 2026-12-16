@@ -1,6 +1,8 @@
-# Time In A Bottle — Minecraft 1.7.10（GTNH 向移植）
+# Time In A Bottle: Fossil — Minecraft 1.7.10（GTNH 向移植）
 
-「时间之瓶」（Time In A Bottle）的 Minecraft 1.7.10 Forge 移植版。原版物品出自
+「时间之瓶：化石」（Time In A Bottle: Fossil，modId `tiabf`）是「时间之瓶」（Time In A Bottle）的
+Minecraft 1.7.10 Forge 移植版；命名参考 1.12.2 的移植版 Time in a Bottle: Legacy，取「化石」之意。
+原版物品出自
 [lumien 的 Random Things](https://github.com/lumien231/Random-Things)，独立版原作者
 [haoict](https://github.com/haoict/time-in-a-bottle)（本仓库 `legacy/` 目录保留了 1.16–1.20.1
 各版本的旧代码供对照）。
@@ -14,8 +16,8 @@
   - 随机刻方块（小麦、甘蔗、树苗等）：按概率额外触发 `updateTick`。
   - 首次右键消耗 30 秒（x1），再次右键倍率翻倍并续命，最高到 `2^(Max Time Rate Power - 1)`。
   - 效果持续 30 秒（`Each Use Duration` 可调），实体六面会显示当前倍率。
-- 命令：`/tiab addTime <秒数>`、`/tiab removeTime <秒数>`（需要权限等级 2，仅限玩家执行），对背包中所有瓶子生效。
-- 配置文件：`config/tiab.cfg`（`Max Time Rate Power` / `Each Use Duration` / `Average Update Random Tick` / `Max Stored Time` / `Time Accelerator Entity ID`）。
+- 命令：`/tiabf addTime <秒数>`、`/tiabf removeTime <秒数>`（需要权限等级 2，仅限玩家执行），对背包中所有瓶子生效。
+- 配置文件：`config/tiabf.cfg`（`Max Time Rate Power` / `Each Use Duration` / `Average Update Random Tick` / `Max Stored Time` / `Time Accelerator Entity ID`）。
 
 合成：上一排 3 个金锭，中排 钻石-时钟-钻石，下排 青金石-玻璃瓶-青金石。
 
@@ -38,7 +40,7 @@
 - 产物为 Java 8 字节码（`enableModernJavaSyntax = jabel`），在 GTNH 的 Java 25 + lwjgl3ify +
   Angelica 2.2.43 环境下可正常加载；渲染使用 1.7.10 传统 `RenderEntity`/`FontRenderer`
   API（Angelica 对固定管线有模拟层）。
-- **实体 ID**：加速实体注册 ID 默认 `21723`，可在 `config/tiab.cfg` 的
+- **实体 ID**：加速实体注册 ID 默认 `21723`，可在 `config/tiabf.cfg` 的
   `Time Accelerator Entity ID` 调整（客户端与服务端需保持一致；单人/GTNH 自动一致）。
 - 渲染器在实体六个面上绘制倍率文字，如与实际观感有出入（ Angelica 字体管线下），
   可调整 `RenderTimeAccelerator` 中的 `SCALE`/`FACE_OFFSET` 常量。

@@ -32,9 +32,9 @@ public class TimeInABottleItem extends AbstractTiabItem {
         int storedSeconds = getStoredEnergy(stack) / Constants.TICKS_PER_SECOND;
         int totalAccumulatedSeconds = getTotalAccumulatedTime(stack) / Constants.TICKS_PER_SECOND;
 
-        tooltip.add(EnumChatFormatting.GREEN + formatTime("tiab.tooltip.stored_time", storedSeconds));
+        tooltip.add(EnumChatFormatting.GREEN + formatTime("tiabf.tooltip.stored_time", storedSeconds));
         tooltip
-            .add(EnumChatFormatting.GRAY + formatTime("tiab.tooltip.total_accumulated_time", totalAccumulatedSeconds));
+            .add(EnumChatFormatting.GRAY + formatTime("tiabf.tooltip.total_accumulated_time", totalAccumulatedSeconds));
     }
 
     private static String formatTime(String translationKey, int totalSeconds) {
