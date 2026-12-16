@@ -1,27 +1,41 @@
 package com.haoict.tiab;
 
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraftforge.common.MinecraftForge;
+
+import com.haoict.tiab.commands.CommandTiab;
+import com.haoict.tiab.events.TimeTickHandler;
+
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.registry.GameRegistry;
 
 public class CommonProxy {
 
-    // preInit "Run before anything else. Read your config, create blocks, items, etc, and register them with the
-    // GameRegistry." (Remove if not needed)
     public void preInit(FMLPreInitializationEvent event) {
-        Config.synchronizeConfiguration(event.getSuggestedConfigurationFile());
-
-        Tiab.LOG.info(Config.greeting);
-        Tiab.LOG.info("I am Tiab at version " + Tags.VERSION);
+        MinecraftForge.EVENT_BUS.register(new TimeTickHandler());
     }
 
-    // load "Do your mod setup. Build whatever data structures you care about. Register recipes." (Remove if not needed)
-    public void init(FMLInitializationEvent event) {}
+    public void init(FMLInitializationEvent event) {
+        // GGG / DCD / LBL: gold ingots, diamond-clock-diamond, lapis-glass bottle-lapis
+        GameRegistry.addRecipe(
+            new ShapedRecipes(
+                3,
+                3,
+                new ItemStack[] { new ItemStack(Items.gold_ingot), new ItemStack(Items.gold_ingot),
+                    new ItemStack(Items.gold_ingot), new ItemStack(Items.diamond), new ItemStack(Items.clock),
+                    new ItemStack(Items.diamond), new ItemStack(Items.dye, 1, 4), new ItemStack(Items.glass_bottle),
+                    new ItemStack(Items.dye, 1, 4) },
+                new ItemStack(Tiab.timeInABottle)));
+    }
 
-    // postInit "Handle interaction with other mods, complete your setup based on this." (Remove if not needed)
     public void postInit(FMLPostInitializationEvent event) {}
 
-    // register server commands in this event handler (Remove if not needed)
-    public void serverStarting(FMLServerStartingEvent event) {}
+    public void serverStarting(FMLServerStartingEvent event) {
+        event.registerServerCommand(new CommandTiab());
+    }
 }

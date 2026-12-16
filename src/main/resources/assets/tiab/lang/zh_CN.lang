@@ -1,0 +1,3 @@
+item.time_in_a_bottle.name=时间之瓶
+tiab.tooltip.stored_time=已存储时间 %s:%s:%s
+tiab.tooltip.total_accumulated_time=累计总时间 %s:%s:%s
