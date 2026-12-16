@@ -13,12 +13,9 @@
 **Time In A Bottle: Fossil**（`tiabf`）是
 [Time In A Bottle](https://github.com/haoict/time-in-a-bottle) 的 Minecraft 1.7.10 Forge 移植版；
 原版物品出自 [Random Things](https://github.com/lumien231/Random-Things) 的独立抽取版本。
-命名参考 1.12.2 的回移植版 [时间之瓶：遗产（Time in a Bottle: Legacy）](https://www.mcmod.cn/class/8070.html)，
-取“更古老的版本（化石）”之意。上游 1.16-1.20.1 源码保存在 `legacy/` 目录供对照（已被 Git 忽略）。
 
 ## 目录
 
-- [玩法与使用](#玩法与使用)
 - [安装](#安装)
 - [配置](#配置)
 - [兼容性](#兼容性)
@@ -26,31 +23,6 @@
 - [与原版的差异](#与原版的差异)
 - [开发与构建](#开发与构建)
 - [许可与致谢](#许可与致谢)
-
-## 玩法与使用
-
-- **被动累积时间**：时间之瓶放在背包中每秒累积 20 ticks（1 秒）的存储时间，上限为
-  `Max Stored Time`（默认 622,080,000 ticks，约 360 天）。tooltip 显示已存储时间与累计总时间。
-- **多瓶去重**：背包里有多瓶时，存时少于其他瓶子的那瓶每 10 秒会被清零。
-- **右键加速方块**：消耗存储时间生成一个隐形加速实体：
-  - 方块实体（熔炉、酿造台等）：按倍率重复调用其 `updateEntity`；
-  - 随机刻方块（小麦、甘蔗、树苗等）：按概率额外触发 `updateTick`。
-  - 首次右键消耗 30 秒（x1），之后每次右键倍率翻倍并延长持续时间；默认最高倍率为
-    `2^(Max Time Rate Power - 1) = 128`。
-  - 单次效果持续 30 秒（`Each Use Duration` 可调），实体六个面显示当前倍率。
-- **音效**：升级加速倍率时播放竖琴音符，音高随倍率升高。
-- **命令**（权限等级 2，仅限玩家；对背包中所有瓶子生效）：
-  - `/tiabf addTime <秒数>`
-  - `/tiabf removeTime <秒数>`
-- **合成**（3x3 有序配方）：
-
-  ```text
-  金锭     金锭        金锭
-  钻石     时钟        钻石
-  青金石   玻璃瓶      青金石
-  ```
-
-- **物品 ID**：`tiabf:time_in_a_bottle`（注册名 `time_in_a_bottle`）。
 
 ## 安装
 

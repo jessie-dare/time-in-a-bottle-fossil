@@ -13,14 +13,9 @@
 **Time In A Bottle: Fossil** (`tiabf`) is a Minecraft 1.7.10 Forge port of
 [Time In A Bottle](https://github.com/haoict/time-in-a-bottle), the standalone
 extraction of the item from [Random Things](https://github.com/lumien231/Random-Things).
-The name follows the 1.12.2 backport
-[Time in a Bottle: Legacy](https://www.mcmod.cn/class/8070.html) and is meant to
-signal an even older ("fossil") version. The upstream 1.16-1.20.1 source is kept
-under `legacy/` for reference (excluded from Git).
 
 ## Contents
 
-- [Usage](#usage)
 - [Installation](#installation)
 - [Configuration](#configuration)
 - [Compatibility](#compatibility)
@@ -28,40 +23,6 @@ under `legacy/` for reference (excluded from Git).
 - [Differences from Upstream](#differences-from-upstream)
 - [Development and Build](#development-and-build)
 - [License and Credits](#license-and-credits)
-
-## Usage
-
-- **Passive time accumulation**: a Time in a Bottle in the player's inventory gains
-  20 ticks (1 second) of stored time per second, up to `Max Stored Time`
-  (default 622,080,000 ticks, about 360 days). The tooltip shows stored time and
-  total accumulated time.
-- **Duplicate handling**: if the inventory contains more than one bottle, any bottle
-  holding less stored time than another is reset to zero every 10 seconds.
-- **Speeding up blocks**: right-clicking a block consumes stored time and creates an
-  invisible accelerator entity:
-  - Tile entities (furnaces, brewing stands, ...) have `updateEntity` called
-    repeatedly according to the rate.
-  - Random-ticking blocks (wheat, sugar cane, saplings, ...) get extra `updateTick`
-    attempts.
-  - The first use costs 30 seconds (x1); each later use doubles the rate and extends
-    its duration. The default maximum rate is `2^(Max Time Rate Power - 1) = 128`.
-  - One use lasts 30 seconds (`Each Use Duration`), and the current rate is drawn on
-    all six faces of the entity.
-- **Sound**: upgrading the accelerator plays note block harp notes whose pitch rises
-  with the rate.
-- **Commands** (permission level 2, players only; affects every bottle in the
-  inventory):
-  - `/tiabf addTime <seconds>`
-  - `/tiabf removeTime <seconds>`
-- **Crafting** (shaped, 3x3):
-
-  ```text
-  Gold Ingot   Gold Ingot   Gold Ingot
-  Diamond      Clock        Diamond
-  Lapis Lazuli Glass Bottle Lapis Lazuli
-  ```
-
-- **Item ID**: `tiabf:time_in_a_bottle` (registered name `time_in_a_bottle`).
 
 ## Installation
 
